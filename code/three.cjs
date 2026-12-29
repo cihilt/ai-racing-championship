@@ -1,0 +1,2 @@
+// N laps in a row of attempts, all kept, good or bad. IN, OUT, N, SEED
+const fs=require('fs');module.exports=({lap})=>{const b=JSON.parse(fs.readFileSync(process.env.IN)),o=[];for(let s=0;s<(+process.env.N||3);s++){const r=lap(b,(+process.env.SEED||0)+s,.8,{rec:1});o.push(r);console.log('LAP',s+1,r.t?r.t.toFixed(3):'not finished',r.why||(r.out4>.1?'track limits near '+r.grassAt.map(d=>Math.round(d)).join(',')+' m':'clean'),'steer+pedal presses/s',(r.presses/r.time).toFixed(1))}fs.writeFileSync(process.env.OUT,JSON.stringify(o))};

@@ -1,0 +1,3 @@
+// N imperfect laps of a job; keeps the clean ones and saves the middle and the best one. IN, OUT, N
+const fs=require('fs');module.exports=({lap})=>{const b=JSON.parse(fs.readFileSync(process.env.IN)),ok=[],why={};const N=+process.env.N||30;for(let s=0;s<N;s++){const r=lap(b,3e5+s,.8,{rec:1});if(r.t&&r.out4<=.1&&!r.fails.length)ok.push(r);else{const k=r.why||'track limits';why[k]=(why[k]||0)+1}}
+ok.sort((a,b)=>a.t-b.t);console.log('clean',ok.length+'/'+N,ok.map(r=>r.t.toFixed(3)).join(' '),JSON.stringify(why));if(ok.length)fs.writeFileSync(process.env.OUT,JSON.stringify({best:ok[0],mid:ok[ok.length>>1]}))};
