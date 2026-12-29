@@ -17,12 +17,43 @@ They could use only four arrow keys, with human-like reaction times and mistakes
 
 ## The rules in short
 
-- Arrow keys only. Every key is fully down or fully up.
-- A new steering decision only every 130-170 ms. Nominal steering taps of at least 50 ms.
-- Random errors in aim, taps and pedal timing (noise 0.8), so no two laps are the same.
-- Setups must be possible in the game's own garage. No physics changes, no traction control.
-- 20 official laps per model. At least 15 must be clean.
-- The fastest clean lap wins.
+### In every round
+
+- Suzuka, dry, one flying lap at a time.
+- Arrow keys only: gas, brake, left, right. Every key is fully down or fully up.
+- No changes to the game's physics or the track.
+- 20 laps per model, and every lap is reported, good or bad.
+- A lap is clean with no wall contact, no reset, and never more than 0.1 s with all four wheels off the asphalt. Kerbs count as off.
+
+### The key presses had to feel natural
+
+The models had to drive the way a person can on a normal keyboard:
+
+- **Human reactions:** a new steering decision only every 130-170 ms, never faster.
+- **Human mistakes:** random errors in aim and pedal timing (noise 0.8), so no lap is perfect.
+- **No hidden information:** the driver can't use tyre slip or anything else a player can't see.
+- **No superhuman tricks:** Q2 spelled this out. No frame-perfect corrections, no instant countersteering, no rapid pulsing of the gas or brake, and no steering taps meant to be shorter than 50 ms.
+
+Q2 also said a setup could be rejected if a person testing it found that it relied on unrealistic key presses.
+
+### What changed from round to round
+
+| | Q1: pure driving | Q2: garage challenge | Q3: open final |
+|---|---|---|---|
+| **Car setup** | Easy (Keyboard), the same for everyone, no changes | Own setup, within the garage's limits | Own setup, within the garage's limits |
+| **Traction control** | As in the Easy setup | Off | Off |
+| **ABS** | As in the Easy setup | Own choice | Own choice |
+| **Shortest planned steering tap** | Not set | 50 ms | 50 ms |
+| **Time to develop** | No limit in the brief | 15 minutes, official laps included | 12 minutes |
+| **Looking at rivals' work** | Not covered in the brief | Not allowed | Allowed for Q1 and Q2 work, with credit |
+| **Keyboard driver** | Supplied driver | Supplied driver; Claude's copy had one small change | The same original driver for everyone |
+| **Official laps** | 20, seeds known beforehand | 20, seeds known beforehand | 20, hidden seeds drawn after everyone locked |
+| **Clean laps needed** | No minimum in the brief | 15 of 20 | 15 of 20 |
+| **What counts** | Best and middle clean lap, and the clean count | Fastest clean lap | Fastest clean lap |
+
+A **seed** fixes the random mistakes in a lap. Hidden seeds mean nobody could prepare for the exact mistakes they would get.
+
+Full rules: [Q1](rules/Q1.md), [Q2](rules/Q2.md), [Q3](rules/Q3.md).
 
 ## How it works
 
